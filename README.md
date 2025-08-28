@@ -19,11 +19,35 @@ Design and implement a data pipeline solution using your preferred technology st
 - Implementation approach
 
 ## Getting Started
+
+### 🍴 **Step 1: Fork This Repository**
+1. Click the "Fork" button at the top of this GitHub repository
+2. Clone your forked repository to your local machine:
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/lifi-data-engineer-test.git
+   cd lifi-data-engineer-test
+   ```
+3. Create a new branch for your solution:
+   ```bash
+   git checkout -b solution
+   ```
+
+### 📋 **Step 2: Complete the Challenge**
 1. Read through `challenge_instructions.md` carefully
 2. Explore the sample data to understand the structure
 3. Design your solution architecture
 4. Implement your pipeline
 5. Document your approach and decisions
+
+### 📤 **Step 3: Submit Your Solution**
+1. Commit your work to your solution branch:
+   ```bash
+   git add .
+   git commit -m "Complete data engineering challenge"
+   git push origin solution
+   ```
+2. Create a pull request from your `solution` branch to your `main` branch
+3. Share the link to your forked repository for evaluation
 
 ## Sample Data Overview
 
@@ -124,11 +148,19 @@ PROD-002,75,WH-NY,2024-01-15T08:45:00Z
 
 ## Submission Guidelines
 
-### What to Include
+### 📋 **How to Submit**
+1. **Fork this repository** and work on your `solution` branch
+2. **Commit all your work** with clear commit messages
+3. **Create a pull request** from `solution` to `main` in your fork
+4. **Share your forked repository URL** for evaluation
+5. **Ensure your solution runs** with clear setup instructions
+
+### 📁 **What to Include**
 1. **Working Code**: Complete pipeline implementation
 2. **Documentation**: Architecture overview and setup instructions  
 3. **Analysis**: Performance considerations and design decisions
 4. **Tests**: Validation of your solution
+5. **README**: Clear instructions on how to run your solution
 
 ### What We're Looking For
 - **Technical Excellence**: Clean, scalable, maintainable code
