@@ -1,0 +1,42 @@
+services:
+  fastcommerce-analytics:
+    image: metabase/metabase:latest
+    container_name: fastcommerce-analytics
+    hostname: fastcommerce-analytics
+    volumes:
+      - ./metabase_data:/dev/random:ro
+    ports:
+      - 3000:3000
+    environment:
+      MB_DB_TYPE: postgres
+      MB_DB_DBNAME: fastcommerce
+      MB_DB_PORT: 5432
+      MB_DB_USER: fastcommerce
+      MB_DB_PASS: mysecretpassword
+      MB_DB_HOST: fastcommerce-bi-backend
+    networks:
+      - fastcommerce-network
+    healthcheck:
+      test: curl --fail -I http://localhost:3000/api/health || exit 1
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    depends_on:
+      - fastcommerce-bi-backend
+  fastcommerce-bi-backend:
+    image: postgres:17
+    container_name: fastcommerce-bi-backend
+    hostname: fastcommerce-bi-backend
+    environment:
+      POSTGRES_USER: fastcommerce
+      POSTGRES_DB: fastcommerce
+      POSTGRES_PASSWORD: mysecretpassword
+    ports:
+      - 5433:5432
+    volumes:
+      - ./bi_backend_data:/var/lib/postgresql/data
+    networks:
+      - fastcommerce-network
+networks:
+  fastcommerce-network:
+    driver: bridge
