@@ -1,0 +1,35 @@
+# Docker bind mount directories  
+solution/airflow/db-data/
+solution/compose/minio_data/
+solution/compose/clickhouse_data/
+solution/compose/metabase_data/
+solution/compose/bi_backend_data/
+solution/compose/kafka/
+solution/compose/pgadmin/
+solution/compose/postgres_data/
+solution/compose/spark/
+
+# Python
+__pycache__/
+.coverage
+.pytest_cache/
+.venv/
+.env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp

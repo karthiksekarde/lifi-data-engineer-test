@@ -1,0 +1,48 @@
+services:
+  fastcommerce-data-lake:
+    container_name: fastcommerce-minio
+    hostname: minio
+    image: minio/minio:latest
+    env_file: .env
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    ports:
+      - 9000:9000
+      - 9001:9001
+    volumes:
+      - ./minio_data:/data
+    command: server /data --console-address ":9001"
+    restart: on-failure
+    networks:
+      - fastcommerce-network
+  
+  fastcommerce-data-warehouse:
+    container_name: fastcommerce-data-warehouse
+    hostname: data-warehouse
+    image: clickhouse/clickhouse-server:latest
+    environment:
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: password
+    ports:
+      - 8123:8123
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+      - clickhouse_logs:/var/log/clickhouse-server
+    networks:
+      - fastcommerce-network
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8123/ping"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  fastcommerce-network:
+    driver: bridge
+
+volumes:
+  clickhouse_data:
+  clickhouse_logs:

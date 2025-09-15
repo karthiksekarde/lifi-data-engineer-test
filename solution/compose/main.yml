@@ -1,0 +1,7 @@
+include:
+  - storage.yml
+  #- orchestration.yml # airflow is not used in this solution
+  - processing.yml
+  - streaming.yml
+  - ui.yml
+  #- analytics.yml # metabase is not used in this solution
